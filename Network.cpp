@@ -33,6 +33,8 @@ Network::Network(vector<int> chosen_layers) {
         vector<vector<double>> curr_layer_weights = {};
         vector<double> curr_layer_biases = {};
 
+        std::normal_distribution<double> weight_dist(0, 1.0 / sqrt((double)layers[i]));
+        
         // Generating weights and biases randomly
         for (int j = 0; j < layers[i+1]; j++) {
             vector<double> curr_node_weights = {};
@@ -268,6 +270,7 @@ pair<vector<vector<vector<double>>>,vector<vector<double>>> Network::backprop(ve
         vector<double> sd = sigmoid_derivative_vector(z);
 
         delta = dot_product(transpose(weights[weights.size()-i]),delta);
+        for (int j = 0; j < delta.size(); j++) delta[j] *= sd[j];
         
         gradient_biases[gradient_biases.size()-1-i] = delta;
         gradient_weights[gradient_weights.size()-1-i] = outer_product(delta,activations[activations.size()-i-2]);
