@@ -14,14 +14,14 @@ int main() {
     cout << "Labels: " << dataset.test_labels.size() << endl;
     
     vector<pair<vector<double>,vector<double>>> training_data; 
-    Network net({784,50,50,10});
+    Network net({784,128,64,10});
 
     
     vector<vector<double>> biases = net.get_biases();
     vector<vector<vector<double>>> weights = net.get_weights();
 
     vector<pair<vector<double>,vector<double>>> testing;
-    for (int i = 0; i < 8000; i++) {
+    for (int i = 0; i < 60000; i++) {
         vector<double> input;
         vector<double> output = {0,0,0,0,0,0,0,0,0,0};
         for (int j = 0; j < 784; j++) {
@@ -30,7 +30,7 @@ int main() {
         output[dataset.training_labels[i]] = 1;
         training_data.push_back({input,output});
     }
-    for (int i = 8000; i < 10000; i++) {
+    for (int i = 0; i < 10000; i++) {
         vector<double> input_testing;
         vector<double> output_result = {0,0,0,0,0,0,0,0,0,0};
         for (int j = 0; j < 784; j++) {
@@ -41,10 +41,10 @@ int main() {
     }
 
     
-    net.stochastic_gradient_descent(training_data,50,100,3.0);
+    net.stochastic_gradient_descent(training_data,25,32,3.0);
     int result = net.evaluate(testing);
-    cout << result << "/" << 2000 << endl;
-    cout << (result*100)/2000 << "% " << endl;
+    cout << result << "/" << 10000 << endl;
+    cout << (result*100)/10000 << "% " << endl;
   
     vector<vector<double>> trained_biases = net.get_biases();
     vector<vector<vector<double>>> trained_weights = net.get_weights();
