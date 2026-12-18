@@ -53,7 +53,7 @@ Network::Network(vector<int> chosen_layers) {
 }
 
 // Setter function for weights in Network object
-void Network::set_weights(vector<vector<vector<double>>> new_weights) {
+void Network::set_weights(const vector<vector<vector<double>>>& new_weights) {
     weights = new_weights;
 }
 
@@ -63,7 +63,7 @@ vector<vector<vector<double>>> Network::get_weights() {
 }
 
 // Setter function for biases in Network object
-void Network::set_biases(vector<vector<double>> new_biases) {
+void Network::set_biases(const vector<vector<double>>& new_biases) {
     biases = new_biases;
 }
 
@@ -109,7 +109,7 @@ vector<double> Network::feed_forward(vector<double> input) {
 }
 
 // Dot product of matrix and vector, following convential matrix multiplication
-vector<double> Network::dot_product(vector<vector<double>> a, vector<double> b) {
+vector<double> Network::dot_product(const vector<vector<double>>& a, const vector<double>& b) {
     // Matrix/Vector need to be same size ((A x b) x (b x 1))
     if (a[0].size() != b.size()) {
         throw invalid_argument("Dot product has incorrect size");
@@ -127,7 +127,7 @@ vector<double> Network::dot_product(vector<vector<double>> a, vector<double> b) 
     return out;
 }
 
-vector<double> Network::dot_product_bias(vector<vector<double>> a, vector<double> b, int layer) {
+vector<double> Network::dot_product_bias(const vector<vector<double>>& a, const vector<double>& b, int layer) {
     // Matrix/Vector need to be same size ((A x b) x (b x 1))
     if (a[0].size() != b.size()) {
         throw invalid_argument("Dot product has incorrect size");
@@ -177,7 +177,7 @@ void Network::stochastic_gradient_descent(vector<pair<vector<double>,vector<doub
 }
 
 // Train network based on mini batch
-void Network::update_mini_batch(vector<pair<vector<double>,vector<double>>> mini_batch, double learning_rate) {
+void Network::update_mini_batch(const vector<pair<vector<double>,vector<double>>>& mini_batch, double learning_rate) {
     vector<vector<vector<double>>> gradient_weights = weights;
     vector<vector<double>> gradient_biases = biases;
 
@@ -221,7 +221,7 @@ void Network::update_mini_batch(vector<pair<vector<double>,vector<double>>> mini
 }
 
 // Backpropagate through network
-pair<vector<vector<vector<double>>>,vector<vector<double>>> Network::backprop(vector<double> input, vector<double> output) {
+pair<vector<vector<vector<double>>>,vector<vector<double>>> Network::backprop(const vector<double>& input, const vector<double>& output) {
     vector<vector<vector<double>>> gradient_weights = weights;
     vector<vector<double>> gradient_biases = biases;
     
@@ -283,7 +283,7 @@ pair<vector<vector<vector<double>>>,vector<vector<double>>> Network::backprop(ve
 }
 
 // Calculate how far each network output is off the expected output
-vector<double> Network::cost_derivative(vector<double> network_output, vector<double> expected_output) {
+vector<double> Network::cost_derivative(vector<double> network_output, const vector<double>& expected_output) {
     for (int i = 0; i < network_output.size(); i++) {
         network_output[i] = network_output[i] - expected_output[i];
     }
@@ -291,7 +291,7 @@ vector<double> Network::cost_derivative(vector<double> network_output, vector<do
 }
 
 // Compute outer product for two vectors [A x 1] x [B x 1] = [A x B]
-vector<vector<double>> Network::outer_product(vector<double> vector_1, vector<double> vector_2) {
+vector<vector<double>> Network::outer_product(const vector<double>& vector_1, const vector<double>& vector_2) {
     vector<vector<double>> result;
     
     // Multiply each element by every element of other vector
@@ -306,7 +306,7 @@ vector<vector<double>> Network::outer_product(vector<double> vector_1, vector<do
 }
 
 // Transpose matrix
-vector<vector<double>> Network::transpose(vector<vector<double>> v) {
+vector<vector<double>> Network::transpose(const vector<vector<double>>& v) {
     vector<vector<double>> result(v[0].size(),vector<double>(v.size()));
     
     // Swap position coordinates for each element
@@ -319,7 +319,7 @@ vector<vector<double>> Network::transpose(vector<vector<double>> v) {
 }
 
 // Evaluate data through network
-int Network::evaluate(vector<pair<vector<double>,vector<double>>> test_data) {
+int Network::evaluate(const vector<pair<vector<double>,vector<double>>>& test_data) {
     vector<pair<double,double>> results;
     int correct = 0;
 
@@ -338,6 +338,6 @@ int Network::evaluate(vector<pair<vector<double>,vector<double>>> test_data) {
 }
 
 // Return max element of vector, for a 0-9 digit vector, will return prediction
-int Network::argmax(vector<double> v) {
+int Network::argmax(const vector<double>& v) {
     return max_element(v.begin(),v.end())-v.begin();
 }
